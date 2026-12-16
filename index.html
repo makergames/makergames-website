@@ -210,6 +210,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .share a,.share button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:none;font:500 14px var(--body);text-decoration:none;cursor:pointer;transition:color .3s,border-color .3s,background .3s}
 .share a:hover,.share button:hover{color:#0a0b0d;background:var(--violet);border-color:var(--violet)}
 @media(max-width:760px){.foot-r{justify-items:start}.share{justify-content:flex-start}}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.calc-in{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#111317;max-width:none}
+.calc-in{align-items:start}
+.calc-in label{align-content:start}
+.calc-in small{color:var(--mute);font-size:13px}
+.calc-in small a{color:var(--violet)}
+.calc-note{grid-column:1/-1;margin:0;color:var(--mute);font-size:13px}
+.calc-out{position:sticky;top:96px;display:grid;gap:4px;padding:28px;border:2px solid var(--violet);border-radius:20px;background:rgba(212,255,58,.05);box-shadow:0 0 60px -26px rgba(212,255,58,.5)}
+.out-main{display:grid;gap:4px;padding-bottom:18px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.out-main span,.out-row span{color:var(--mute);font-size:14px}
+.out-main b{font:700 clamp(28px,4vw,42px)/1.1 var(--display);color:var(--violet);font-variant-numeric:tabular-nums}
+.out-main small{color:var(--mute);font-size:14px}
+.out-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.out-row b{font-size:18px;font-variant-numeric:tabular-nums}
+.out-row b.neg{color:#ff5a1f}
+.calc-out .btn{margin-top:18px;text-align:center}
+.calc-fine{color:var(--mute);font-size:12px;margin-top:8px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
+@media(max-width:480px){.calc-in{grid-template-columns:1fr;padding:20px}}
 @media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:170px}.gal div:first-child{grid-row:auto}}
 @media(max-width:760px){
   nav a:not(.btn){display:none}
@@ -230,7 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div id="bar"></div><div id="glow"></div>
 <header><div class="wrap">
   <a class="logo" href="#top">Maker<span>Games</span></a>
-  <nav><a href="#products">Products</a><a href="#why">Why us</a><a href="#about">About</a><a class="btn" href="#contact">Get in touch</a></nav>
+  <nav><a href="#products">Products</a><a href="#why">Why us</a><a href="#roi-calc">ROI</a><a href="#about">About</a><a class="btn" href="#contact">Get in touch</a></nav>
 </div></header>
 
 <main id="top">
@@ -290,7 +309,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p>Both games fit in 200 sq ft, welcome every age and bring players back. Share your floor plan and budget, and we will suggest the right fit.</p>
       <small class="fine">Results vary by venue.</small>
     </div>
-    <a class="btn" href="#contact">Get a quote</a>
+    <a class="btn" href="#roi-calc">Calculate your ROI</a>
+  </div>
+</div></section>
+
+<section id="roi-calc"><div class="wrap">
+  <h2 class="rv">ROI calculator</h2>
+  <p class="lead rv" style="--d:.1s">Enter your venue's figures to see how fast a MakerGames attraction can pay for itself.</p>
+  <div class="calc rv" style="--d:.15s">
+    <form class="calc-in" id="calc" novalidate>
+      <label class="full">Game
+        <select id="c-game"><option>iReflex</option><option>MegaGrid</option></select></label>
+      <label class="full">Game cost (₹)
+        <input id="c-cost" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ask us for a quote">
+        <small>Don't have a price yet? <a href="#contact">Ask us for a quote</a>.</small></label>
+      <label>Price per play (₹)<input id="c-price" type="number" min="0" step="10" value="100" inputmode="numeric"></label>
+      <label>Plays per day<input id="c-plays" type="number" min="0" step="1" value="40" inputmode="numeric"></label>
+      <label>Open days per month<input id="c-days" type="number" min="0" max="31" step="1" value="30" inputmode="numeric"></label>
+      <label>Monthly running cost (₹)<input id="c-run" type="number" min="0" step="500" value="15000" inputmode="numeric">
+        <small>Staff, electricity, rent share</small></label>
+      <p class="calc-note full">Starting figures are examples. Change them to match your venue.</p>
+    </form>
+    <div class="calc-out" aria-live="polite">
+      <div class="out-main"><span>Payback period</span><b id="o-pay">Enter game cost</b><small id="o-pay-n">Add the game cost to see when it pays for itself.</small></div>
+      <div class="out-row"><span>Monthly revenue</span><b id="o-rev">–</b></div>
+      <div class="out-row"><span>Monthly profit</span><b id="o-prof">–</b></div>
+      <div class="out-row"><span>Profit in the first year</span><b id="o-year">–</b></div>
+      <a class="btn" href="#contact" id="o-cta">Get an exact quote</a>
+      <small class="calc-fine">An estimate only. Actual results depend on footfall, pricing and location.</small>
+    </div>
   </div>
 </div></section>
 
@@ -439,6 +486,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   if(cl)cl.addEventListener('click',function(){var u='https://makergames.tech';
     function done(){cl.textContent='Link copied'}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){cl.textContent=u});else cl.textContent=u;});
+  // ROI calculator
+  (function(){var $=function(i){return document.getElementById(i)};if(!$('calc'))return;
+    function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+    function inr(v){return '₹'+Math.round(v).toLocaleString('en-IN')}
+    function calc(){
+      var cost=n('c-cost'),rev=n('c-price')*n('c-plays')*Math.min(n('c-days'),31),prof=rev-n('c-run');
+      $('o-rev').textContent=inr(rev);
+      $('o-prof').textContent=(prof<0?'−':'')+inr(Math.abs(prof));$('o-prof').className=prof<0?'neg':'';
+      $('o-year').textContent=cost?((prof*12-cost<0?'−':'')+inr(Math.abs(prof*12-cost))):inr(prof*12)+' before game cost';
+      $('o-year').className=cost&&prof*12-cost<0?'neg':'';
+      if(!cost){$('o-pay').textContent='Enter game cost';$('o-pay-n').textContent='Add the game cost to see when it pays for itself.'}
+      else if(prof<=0){$('o-pay').textContent='Not yet';$('o-pay-n').textContent='Running costs are higher than revenue. Try more plays or a different price.'}
+      else{var m=cost/prof;$('o-pay').textContent=(m<10?m.toFixed(1):Math.round(m))+' months';
+        var d=Math.min(n('c-days'),31);$('o-pay-n').textContent=d?'That is about '+Math.ceil(cost/(prof/d))+' open days for '+$('c-game').value+' to pay for itself.':''}
+      $('o-cta').textContent='Get an exact quote for '+$('c-game').value;
+    }
+    $('calc').addEventListener('input',calc);$('calc').addEventListener('change',calc);
+    $('calc').addEventListener('submit',function(e){e.preventDefault()});calc();
+  })();
   // reveal + count up
   function count(el){var to=+el.dataset.to,s=performance.now();
     (function f(n){var p=Math.min((n-s)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)})(s)}
